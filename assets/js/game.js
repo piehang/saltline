@@ -7295,66 +7295,24 @@ function createBedrockRuntime(T) {
 
 /* ===== BEDROCK RUNTIME END ===== */
 /* ===== TACZ & DELTAFORCE BEDROCK PACK MANAGER ===== */
-const BEDROCK_PACK_DATA = {"tacz_ak47":{"isMelee":false,"hideBones":["muzzle_flash","mag_extended_1","extd_mag","mag_extended_2","extd_mag2","mag_extended_3","extd_mag3","mount","rail2","additional_magazine"],"gz":"./assets/weapons/tacz_ak47.json.gz","tex":"./assets/weapons/tacz_ak47.png"},"tacz_m4a1":{"isMelee":false,"hideBones":["additional_magazine","mag_extended_1","mag_extended_2","mag_extended_3","extend_magazine","handguard_tactical","muzzle_flash"],"gz":"./assets/weapons/tacz_m4a1.json.gz","tex":"./assets/weapons/tacz_m4a1.png"},"tacz_hk416d":{"isMelee":false,"hideBones":["mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash","additional_magazine","rail"],"gz":"./assets/weapons/tacz_hk416d.json.gz","tex":"./assets/weapons/tacz_hk416d.png"},"tacz_scar_h":{"isMelee":false,"hideBones":["additional_magazine","sight_folded","muzzle_flash","mag_extended_1","extd_mag2","mag_extended_2","extd_mag","mag_extended_3"],"gz":"./assets/weapons/tacz_scar_h.json.gz","tex":"./assets/weapons/tacz_scar_h.png"},"tacz_qbz_95":{"isMelee":false,"hideBones":["muzzle_flash","handguard_tactical","additional_magazine","mag_extended_1","mag_extended_2","mag_extended_3"],"gz":"./assets/weapons/tacz_qbz_95.json.gz","tex":"./assets/weapons/tacz_qbz_95.png"},"tacz_qbz_191":{"isMelee":false,"hideBones":["rail","sight_folded","muzzle_flash","mag_extended_1","mag_extended_2","mag_extended_3","additional_magazine"],"gz":"./assets/weapons/tacz_qbz_191.json.gz","tex":"./assets/weapons/tacz_qbz_191.png"},"tacz_aug":{"isMelee":false,"hideBones":["mag_extended_1","mag_extended_2","mag_extended_3","mount","muzzle_flash"],"gz":"./assets/weapons/tacz_aug.json.gz","tex":"./assets/weapons/tacz_aug.png"},"tacz_g36k":{"isMelee":false,"hideBones":["mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash","handguard_tactical","rail","additional_magazine"],"gz":"./assets/weapons/tacz_g36k.json.gz","tex":"./assets/weapons/tacz_g36k.png"},"tacz_ak12":{"isMelee":false,"hideBones":["muzzle_flash","additional_magazine","mag_extended_1","mag_extended_2","mag_extended_3"],"gz":"./assets/weapons/tacz_ak12.json.gz","tex":"./assets/weapons/tacz_ak12.png"},"tacz_m16a4":{"isMelee":false,"hideBones":["mag_extended_3","mag_extended_2","mag_extended_1","handguard_tactical","muzzle_flash","sight_folded"],"gz":"./assets/weapons/tacz_m16a4.json.gz","tex":"./assets/weapons/tacz_m16a4.png"},"tacz_vector45":{"isMelee":false,"hideBones":["mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash","rail","rail2"],"gz":"./assets/weapons/tacz_vector45.json.gz","tex":"./assets/weapons/tacz_vector45.png"},"tacz_hk_mp5a5":{"isMelee":false,"hideBones":["additional_magazine","mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash","mount","rail","handguard_tactical"],"gz":"./assets/weapons/tacz_hk_mp5a5.json.gz","tex":"./assets/weapons/tacz_hk_mp5a5.png"},"tacz_ump45":{"isMelee":false,"hideBones":["mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash"],"gz":"./assets/weapons/tacz_ump45.json.gz","tex":"./assets/weapons/tacz_ump45.png"},"tacz_p90":{"isMelee":false,"hideBones":["muzzle_flash"],"gz":"./assets/weapons/tacz_p90.json.gz","tex":"./assets/weapons/tacz_p90.png"},"tacz_uzi":{"isMelee":false,"hideBones":["mag_extended_1","mag_extended_2","mag_extended_3","mount","muzzle_flash","additional_magazine"],"gz":"./assets/weapons/tacz_uzi.json.gz","tex":"./assets/weapons/tacz_uzi.png"},"tacz_m870":{"isMelee":false,"hideBones":["muzzle_flash","mag_extended_1","mag_extended_2","mag_extended_3"],"gz":"./assets/weapons/tacz_m870.json.gz","tex":"./assets/weapons/tacz_m870.png"},"tacz_spas_12":{"isMelee":false,"hideBones":["mag_extended_1","mag_extended_2","mag_extended_3","mount","muzzle_flash","sight_folded"],"gz":"./assets/weapons/tacz_spas_12.json.gz","tex":"./assets/weapons/tacz_spas_12.png"},"tacz_m1014":{"isMelee":false,"hideBones":["rail","mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash"],"gz":"./assets/weapons/tacz_m1014.json.gz","tex":"./assets/weapons/tacz_m1014.png"},"tacz_m700":{"isMelee":false,"hideBones":["muzzle_flash","mag_extended_1","mag_extended_2","mag_extended_3"],"gz":"./assets/weapons/tacz_m700.json.gz","tex":"./assets/weapons/tacz_m700.png"},"tacz_m107":{"isMelee":false,"hideBones":["sight_folded","rail","muzzle_flash","mag_extended_1","mag_extended_2","mag_extended_3"],"gz":"./assets/weapons/tacz_m107.json.gz","tex":"./assets/weapons/tacz_m107.png"},"tacz_kar98":{"isMelee":false,"hideBones":["muzzle_flash"],"gz":"./assets/weapons/tacz_kar98.json.gz","tex":"./assets/weapons/tacz_kar98.png"},"tacz_svd":{"isMelee":false,"hideBones":["mount","muzzle_flash"],"gz":"./assets/weapons/tacz_svd.json.gz","tex":"./assets/weapons/tacz_svd.png"},"tacz_m249":{"isMelee":false,"hideBones":["muzzle_flash"],"gz":"./assets/weapons/tacz_m249.json.gz","tex":"./assets/weapons/tacz_m249.png"},"tacz_minigun":{"isMelee":false,"hideBones":["muzzle_flash"],"gz":"./assets/weapons/tacz_minigun.json.gz","tex":"./assets/weapons/tacz_minigun.png"},"tacz_rpg7":{"isMelee":false,"hideBones":[],"gz":"./assets/weapons/tacz_rpg7.json.gz","tex":"./assets/weapons/tacz_rpg7.png"},"tacz_deagle":{"isMelee":false,"hideBones":["mag_extended_1","mag_extended_3","mag_extended_2","muzzle_flash","additional_magazine","tactical_rail"],"gz":"./assets/weapons/tacz_deagle.json.gz","tex":"./assets/weapons/tacz_deagle.png"},"tacz_glock_17":{"isMelee":false,"hideBones":["additional_magazine","mag_extended_1","extd_mag","mag_extended_2","extd_mag3","mag_extended_3","muzzle_flash"],"gz":"./assets/weapons/tacz_glock_17.json.gz","tex":"./assets/weapons/tacz_glock_17.png"},"tacz_m1911":{"isMelee":false,"hideBones":["mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash"],"gz":"./assets/weapons/tacz_m1911.json.gz","tex":"./assets/weapons/tacz_m1911.png"},"tacz_ak74m":{"isMelee":false,"hideBones":["additional_magazine","handguard_tactical","mag_extended_1","mag_extended_2","mag_extended_3","mount","muzzle_flash"],"gz":"./assets/weapons/tacz_ak74m.json.gz","tex":"./assets/weapons/tacz_ak74m.png"},"tacz_hk416a5":{"isMelee":false,"hideBones":["additional_magazine","mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash","rail2","sight_folded"],"gz":"./assets/weapons/tacz_hk416a5.json.gz","tex":"./assets/weapons/tacz_hk416a5.png"},"tacz_mk18":{"isMelee":false,"hideBones":["additional_magazine","mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash","sight_folded"],"gz":"./assets/weapons/tacz_mk18.json.gz","tex":"./assets/weapons/tacz_mk18.png"},"tacz_scar_l":{"isMelee":false,"hideBones":["additional_magazine","mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash","sight_folded"],"gz":"./assets/weapons/tacz_scar_l.json.gz","tex":"./assets/weapons/tacz_scar_l.png"},"tacz_mcx_spear_lt":{"isMelee":false,"hideBones":["additional_magazine","handguard_tactical","mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash","sight_folded"],"gz":"./assets/weapons/tacz_mcx_spear_lt.json.gz","tex":"./assets/weapons/tacz_mcx_spear_lt.png"},"tacz_urgi":{"isMelee":false,"hideBones":["additional_magazine","handguard_tactical","mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash","sight_folded"],"gz":"./assets/weapons/tacz_urgi.json.gz","tex":"./assets/weapons/tacz_urgi.png"},"tacz_fn_fal":{"isMelee":false,"hideBones":["additional_magazine","handguard_tactical","mag_extended_1","mag_extended_2","mag_extended_3","mount","muzzle_flash","rail"],"gz":"./assets/weapons/tacz_fn_fal.json.gz","tex":"./assets/weapons/tacz_fn_fal.png"},"tacz_hk_g3":{"isMelee":false,"hideBones":["additional_magazine","handguard_tactical","mag_extended_1","mag_extended_2","mag_extended_3","mount","muzzle_flash","rail","rail2"],"gz":"./assets/weapons/tacz_hk_g3.json.gz","tex":"./assets/weapons/tacz_hk_g3.png"},"tacz_m16a1":{"isMelee":false,"hideBones":["handguard_tactical","mag_extended_1","mag_extended_2","mag_extended_3","mount","muzzle_flash"],"gz":"./assets/weapons/tacz_m16a1.json.gz","tex":"./assets/weapons/tacz_m16a1.png"},"tacz_type_81":{"isMelee":false,"hideBones":["additional_magazine","mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash"],"gz":"./assets/weapons/tacz_type_81.json.gz","tex":"./assets/weapons/tacz_type_81.png"},"tacz_hcar":{"isMelee":false,"hideBones":["mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash","sight_folded"],"gz":"./assets/weapons/tacz_hcar.json.gz","tex":"./assets/weapons/tacz_hcar.png"},"tacz_spr15hb":{"isMelee":false,"hideBones":["additional_magazine","handguard_tactical","mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash","sight_folded"],"gz":"./assets/weapons/tacz_spr15hb.json.gz","tex":"./assets/weapons/tacz_spr15hb.png"},"tacz_qr_24":{"isMelee":false,"hideBones":["additional_magazine","handguard_tactical","mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash","sight_folded"],"gz":"./assets/weapons/tacz_qr_24.json.gz","tex":"./assets/weapons/tacz_qr_24.png"},"tacz_hk_mp7a1":{"isMelee":false,"hideBones":["additional_magazine","mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash","sight_folded"],"gz":"./assets/weapons/tacz_hk_mp7a1.json.gz","tex":"./assets/weapons/tacz_hk_mp7a1.png"},"tacz_tec_9":{"isMelee":false,"hideBones":["additional_magazine","handguard_tactical","mag_extended_1","mag_extended_2","mag_extended_3","mount","muzzle_flash"],"gz":"./assets/weapons/tacz_tec_9.json.gz","tex":"./assets/weapons/tacz_tec_9.png"},"tacz_db_long":{"isMelee":false,"hideBones":["muzzle_flash"],"gz":"./assets/weapons/tacz_db_long.json.gz","tex":"./assets/weapons/tacz_db_long.png"},"tacz_m1897":{"isMelee":false,"hideBones":["muzzle_flash"],"gz":"./assets/weapons/tacz_m1897.json.gz","tex":"./assets/weapons/tacz_m1897.png"},"tacz_ai_awp":{"isMelee":false,"hideBones":["mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash"],"gz":"./assets/weapons/tacz_ai_awp.json.gz","tex":"./assets/weapons/tacz_ai_awp.png"},"tacz_m95":{"isMelee":false,"hideBones":["mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash","sight_folded"],"gz":"./assets/weapons/tacz_m95.json.gz","tex":"./assets/weapons/tacz_m95.png"},"tacz_mrad":{"isMelee":false,"hideBones":["mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash","rail2","sight_folded"],"gz":"./assets/weapons/tacz_mrad.json.gz","tex":"./assets/weapons/tacz_mrad.png"},"tacz_hm50b":{"isMelee":false,"hideBones":["mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash","sight_folded"],"gz":"./assets/weapons/tacz_hm50b.json.gz","tex":"./assets/weapons/tacz_hm50b.png"},"tacz_mk14":{"isMelee":false,"hideBones":["additional_magazine","mag_extended_1","mag_extended_2","mag_extended_3","mount","muzzle_flash"],"gz":"./assets/weapons/tacz_mk14.json.gz","tex":"./assets/weapons/tacz_mk14.png"},"tacz_scar_mk20":{"isMelee":false,"hideBones":["additional_magazine","mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash","rail","sight_folded"],"gz":"./assets/weapons/tacz_scar_mk20.json.gz","tex":"./assets/weapons/tacz_scar_mk20.png"},"tacz_sks_tactical":{"isMelee":false,"hideBones":["additional_magazine","mag_extended_1","mag_extended_2","mag_extended_3","mount","muzzle_flash","rail","rail2"],"gz":"./assets/weapons/tacz_sks_tactical.json.gz","tex":"./assets/weapons/tacz_sks_tactical.png"},"tacz_m1866":{"isMelee":false,"hideBones":["mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash"],"gz":"./assets/weapons/tacz_m1866.json.gz","tex":"./assets/weapons/tacz_m1866.png"},"tacz_lonetrail":{"isMelee":false,"hideBones":["handguard_tactical","muzzle_flash","rail"],"gz":"./assets/weapons/tacz_lonetrail.json.gz","tex":"./assets/weapons/tacz_lonetrail.png"},"tacz_pkm":{"isMelee":false,"hideBones":["mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash"],"gz":"./assets/weapons/tacz_pkm.json.gz","tex":"./assets/weapons/tacz_pkm.png"},"tacz_rpk":{"isMelee":false,"hideBones":["mag_extended_1","mag_extended_2","mag_extended_3","mount","muzzle_flash","rail2"],"gz":"./assets/weapons/tacz_rpk.json.gz","tex":"./assets/weapons/tacz_rpk.png"},"tacz_fn_evolys":{"isMelee":false,"hideBones":["muzzle_flash","sight_folded"],"gz":"./assets/weapons/tacz_fn_evolys.json.gz","tex":"./assets/weapons/tacz_fn_evolys.png"},"tacz_m320":{"isMelee":false,"hideBones":[],"gz":"./assets/weapons/tacz_m320.json.gz","tex":"./assets/weapons/tacz_m320.png"},"tacz_b93r":{"isMelee":false,"hideBones":["additional_magazine","mag_extended_1","mag_extended_2","mag_extended_3","mount","muzzle_flash"],"gz":"./assets/weapons/tacz_b93r.json.gz","tex":"./assets/weapons/tacz_b93r.png"},"tacz_cz75":{"isMelee":false,"hideBones":["additional_magazine","mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash"],"gz":"./assets/weapons/tacz_cz75.json.gz","tex":"./assets/weapons/tacz_cz75.png"},"tacz_deagle_golden":{"isMelee":false,"hideBones":["additional_magazine","mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash","tactical_rail"],"gz":"./assets/weapons/tacz_deagle_golden.json.gz","tex":"./assets/weapons/tacz_deagle_golden.png"},"tacz_hk_mk23":{"isMelee":false,"hideBones":["additional_magazine","mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash"],"gz":"./assets/weapons/tacz_hk_mk23.json.gz","tex":"./assets/weapons/tacz_hk_mk23.png"},"tacz_m9a4":{"isMelee":false,"hideBones":["additional_magazine","mag_extended_1","mag_extended_2","mag_extended_3","mount","muzzle_flash"],"gz":"./assets/weapons/tacz_m9a4.json.gz","tex":"./assets/weapons/tacz_m9a4.png"},"tacz_p320":{"isMelee":false,"hideBones":["additional_magazine","mag_extended_1","mag_extended_2","mag_extended_3","muzzle_flash"],"gz":"./assets/weapons/tacz_p320.json.gz","tex":"./assets/weapons/tacz_p320.png"},"tacz_rhino357":{"isMelee":false,"hideBones":["muzzle_flash"],"gz":"./assets/weapons/tacz_rhino357.json.gz","tex":"./assets/weapons/tacz_rhino357.png"},"tacz_springfield1873":{"isMelee":false,"hideBones":["muzzle_flash"],"gz":"./assets/weapons/tacz_springfield1873.json.gz","tex":"./assets/weapons/tacz_springfield1873.png"},"tacz_taurus500":{"isMelee":false,"hideBones":["handguard_tactical","muzzle_flash"],"gz":"./assets/weapons/tacz_taurus500.json.gz","tex":"./assets/weapons/tacz_taurus500.png"},"tacz_taurus943":{"isMelee":false,"hideBones":["muzzle_flash"],"gz":"./assets/weapons/tacz_taurus943.json.gz","tex":"./assets/weapons/tacz_taurus943.png"},"tacz_timeless50":{"isMelee":false,"hideBones":["additional_magazine","mag_extended_1","mag_extended_2","mag_extended_3","mount","muzzle_flash"],"gz":"./assets/weapons/tacz_timeless50.json.gz","tex":"./assets/weapons/tacz_timeless50.png"},"df_thieve_sea":{"isMelee":true,"hideBones":[],"gz":"./assets/weapons/df_thieve_sea.json.gz","tex":"./assets/weapons/df_thieve_sea.png"}};
+// BEDROCK_PACK_DATA loaded from ./assets/data/bedrock-pack.js
 var _bdRT = null, _bdCache = {}, _bdLoading = {}, _bdActiveId = '', _bdCombo = 0, _bdM0 = null, _bdInv = null, _bdM1 = null, _bdInv1 = null;
 var _bdP0 = new lt.Vector3(), _bdQ0 = new lt.Quaternion(), _bdS0 = new lt.Vector3();
 var _bdP1 = new lt.Vector3(), _bdQ1 = new lt.Quaternion(), _bdS1 = new lt.Vector3();
 function _bdHas(id) { return !!(id && BEDROCK_PACK_DATA[id]); }
-var _bdJsonCache = {};
-var _bdAttGeoPromise = null;
-function _bdGunzipJson(src) {
-  if (!src) return Promise.reject(new Error('empty asset source'));
-  if (_bdJsonCache[src]) return _bdJsonCache[src];
-  var isUrl = typeof src === 'string' && (/^(?:\.\/|\.\.\/|\/|https?:\/\/)/i.test(src) || /\.gz(?:\?|$)/i.test(src));
-  var p = (async function () {
-    var u8;
-    if (isUrl) {
-      var resp = await fetch(src);
-      if (!resp.ok) throw new Error('HTTP ' + resp.status + ' loading ' + src);
-      u8 = new Uint8Array(await resp.arrayBuffer());
-    } else {
-      var bin = atob(src);
-      u8 = new Uint8Array(bin.length);
-      for (var j = 0; j < bin.length; j++) u8[j] = bin.charCodeAt(j);
-    }
-    var txt;
-    if (u8.length >= 2 && u8[0] === 0x1f && u8[1] === 0x8b) {
-      var ds = new DecompressionStream('gzip');
-      var stream = new Blob([u8]).stream().pipeThrough(ds);
-      txt = await new Response(stream).text();
-    } else {
-      txt = new TextDecoder('utf-8').decode(u8);
-    }
-    return JSON.parse(txt);
-  })().catch(function (err) {
-    delete _bdJsonCache[src];
-    throw err;
-  });
-  _bdJsonCache[src] = p;
-  return p;
-}
-function _bdEnsureAttachmentsGeo() {
-  if (!_bdAttGeoPromise) {
-    _bdAttGeoPromise = _bdGunzipJson('./assets/attachments/geo.json.gz?v=e462894b').then(function (geos) {
-      for (var k in geos) {
-        if (BEDROCK_ATTACHMENTS[k]) BEDROCK_ATTACHMENTS[k].geo = geos[k];
-      }
-      return BEDROCK_ATTACHMENTS;
-    }).catch(function (err) {
-      _bdAttGeoPromise = null;
-      throw err;
-    });
-  }
-  return _bdAttGeoPromise;
+async function _bdGunzipJson(b64) {
+  var bin = atob(b64);
+  var u8 = new Uint8Array(bin.length);
+  for (var j = 0; j < bin.length; j++) u8[j] = bin.charCodeAt(j);
+  var ds = new DecompressionStream('gzip');
+  var stream = new Blob([u8]).stream().pipeThrough(ds);
+  var txt = await new Response(stream).text();
+  return JSON.parse(txt);
 }
 function _bdStartLoad(id) {
   if (!_bdHas(id) || _bdCache[id] || _bdLoading[id]) return;
   var cfg = BEDROCK_PACK_DATA[id];
-  _bdLoading[id] = Promise.all([
-    _bdGunzipJson(cfg.gz),
-    cfg.isMelee ? Promise.resolve() : _bdEnsureAttachmentsGeo()
-  ]).then(function (res) {
-    var parsed = res[0];
+  _bdLoading[id] = _bdGunzipJson(cfg.gz).then(function (parsed) {
     try {
       if (!_bdRT) _bdRT = createBedrockRuntime(lt);
       if (!_bdM0) { _bdM0 = new lt.Matrix4(); _bdInv = new lt.Matrix4(); _bdM1 = new lt.Matrix4(); _bdInv1 = new lt.Matrix4(); }
@@ -7676,7 +7634,7 @@ function _bdTick(dt, be, we) {
   }
   _bdApplyViewmodelMotion(inst.root, inst.isMelee, dt, be, we, inst.state === 'run');
 }
-const BEDROCK_ATTACHMENTS = {"sight_coyote":{"slot":"scope","label":"Coyote 反射红点","mods":{"adsFov":-8,"spreadAds":0.85,"recoil":0.96,"adsSpeed":1.03},"hideBones":["division","divisions","ocular","oculars","ocular_ring","scope_view","views"],"tex":"./assets/attachments/sight_coyote.png"},"scope_lpvo":{"slot":"scope","label":"LPVO 1-6x 变倍镜","mods":{"adsFov":-20,"spreadAds":0.65,"recoil":0.94,"adsSpeed":0.93,"scoped":true},"hideBones":["division","divisions","ocular","oculars","ocular_ring","scope_view","views"],"tex":"./assets/attachments/scope_lpvo.png"},"muzzle_socom":{"slot":"muzzle","label":"SOCOM RC1 战术消音器","mods":{"recoil":0.84,"spreadHip":0.9,"adsSpeed":0.97,"silenced":true},"hideBones":[],"tex":"./assets/attachments/muzzle_socom.png"},"muzzle_phantom":{"slot":"muzzle","label":"Phantom S1 幽灵消音器","mods":{"recoil":0.8,"spreadHip":0.88,"damageMult":1.04,"adsSpeed":0.96,"silenced":true},"hideBones":[],"tex":"./assets/attachments/muzzle_phantom.png"},"grip_vertical":{"slot":"grip","label":"军规垂直握把","mods":{"recoil":0.78,"spreadHip":0.84,"spreadAds":0.88,"adsSpeed":0.98},"hideBones":[],"tex":"./assets/attachments/grip_vertical.png"},"grip_angled":{"slot":"grip","label":"B-25U 斜向前握把","mods":{"recoil":0.82,"spreadHip":0.86,"spreadAds":0.78,"adsSpeed":1.12},"hideBones":[],"tex":"./assets/attachments/grip_angled.png"},"grip_afg":{"slot":"grip","label":"AFG 直角握把","mods":{"recoil":0.88,"spreadHip":0.9,"spreadAds":0.8,"adsSpeed":1.18},"hideBones":[],"tex":"./assets/attachments/grip_afg.png"},"laser_peq6":{"slot":"laser","label":"PEQ-6 战术激光","mods":{"spreadHip":0.68,"spreadAds":0.92},"hideBones":[],"tex":"./assets/attachments/laser_peq6.png"}};
+// BEDROCK_ATTACHMENTS loaded from ./assets/data/bedrock-attachments.js
 const GUNSMITH_MAG_OPTIONS = [
   { id: 'std', label: '标准弹匣', bone: 'mag_standard', mult: 1.0, reloadMult: 1.00, adsSpeed: 1.00 },
   { id: 'ext1', label: '扩容弹匣 Lv.1 (+30%)', bone: 'mag_extended_1', mult: 1.3, reloadMult: 1.14, adsSpeed: 0.96 },
@@ -7766,7 +7724,7 @@ function _gsComputeStats(baseW, wid, cfgOverride) {
 }
 function _bdBuildAttachmentModel(rt, aid, layerId) {
   var a = BEDROCK_ATTACHMENTS[aid];
-  if (!a || !a.geo) return null;
+  if (!a) return null;
   var tex = new lt.TextureLoader().load(a.tex);
   tex.flipY = true;
   var m = rt.createModel(a.geo, { texture: tex, roughness: 0.45, metalness: 0.48 });
@@ -7923,7 +7881,6 @@ window.__gunsmith = {
   applyToModel: _bdApplyAttachmentsToModel,
   refreshInGame: _bdRefreshInGame,
   gunzipJson: _bdGunzipJson,
-  ensureAttachmentsGeo: _bdEnsureAttachmentsGeo,
   getAllWeapons: function () { return _allWeapons; },
   getPackData: function () { return BEDROCK_PACK_DATA; },
   buildDiamondAxe: _buildGunsmithDiamondAxe,
@@ -10932,20 +10889,14 @@ float kgFbm(vec2 p){ float s=0.0, a=0.5; for(int k=0;k<4;k++){ s += a*kgN(p); p 
       return{mesh,update(dt){uni.uTime.value+=dt;}};
     }
 
-    const DUST2_GLB_URL = "./assets/maps/dust2.glb.gz?v=0e9de0ac";
+    // DUST2_GLB_GZ loaded from ./assets/data/dust2-glb.js
 async function _loadDust2Glb(targetGroup, fallbackGroup, yOffset, maxAniso) {
   try {
-    var resp = await fetch(DUST2_GLB_URL);
-    if (!resp.ok) throw new Error('HTTP ' + resp.status + ' loading ' + DUST2_GLB_URL);
-    var rawBuf = await resp.arrayBuffer();
-    var u8 = new Uint8Array(rawBuf);
-    var ab;
-    if (u8.length >= 2 && u8[0] === 0x1f && u8[1] === 0x8b) {
-      var ds = new DecompressionStream('gzip');
-      ab = await new Response(new Blob([u8]).stream().pipeThrough(ds)).arrayBuffer();
-    } else {
-      ab = rawBuf;
-    }
+    var binStr = atob(DUST2_GLB_GZ);
+    var u8 = new Uint8Array(binStr.length);
+    for (var j = 0; j < binStr.length; j++) u8[j] = binStr.charCodeAt(j);
+    var ds = new DecompressionStream('gzip');
+    var ab = await new Response(new Blob([u8]).stream().pipeThrough(ds)).arrayBuffer();
     var dv = new DataView(ab);
     var c0Len = dv.getUint32(12, true);
     var gltf = JSON.parse(new TextDecoder('utf-8').decode(new Uint8Array(ab, 20, c0Len)));
@@ -11155,11 +11106,7 @@ async function _loadDust2Glb(targetGroup, fallbackGroup, yOffset, maxAniso) {
     glbRoot.updateMatrix();
     // 5. 自动解析 GLB 内全部 DECAL_* 空节点（完整还原 Decals.js：白底扣透海报/涂鸦 + 正片叠底污渍/弹孔/水痕）
     try {
-      var DECAL_SHEETS = {
-        posters: "./assets/maps/dust2_posters.jpg",
-        graffiti: "./assets/maps/dust2_graffiti.jpg",
-        grime: "./assets/maps/dust2_grime.jpg"
-      };
+      var DECAL_SHEETS = DUST2_DECAL_SHEETS;
       var KIND_MAP = {
         streak: 'grime', splash: 'grime', pocks: 'grime', stain: 'grime',
         poster: 'posters', sign: 'posters', posters: 'posters', sign2: 'posters',
@@ -11175,7 +11122,7 @@ async function _loadDust2Glb(targetGroup, fallbackGroup, yOffset, maxAniso) {
       if (decalNodes.length) {
         var loadImg = function (src) {
           return new Promise(function (res, rej) {
-            var im = new Image(); im.crossOrigin = 'anonymous'; im.onload = function () { res(im); }; im.onerror = rej; im.src = src;
+            var im = new Image(); im.onload = function () { res(im); }; im.onerror = rej; im.src = src;
           });
         };
         var keyWhiteCanvas = function (img) {
@@ -11852,7 +11799,7 @@ function _buildCustomMap(lvIdx){
         for(let k=0;k<=segs;k++){let u=k/segs;pts.push([x0+(x1-x0)*u,y0+(y1-y0)*u-sag*4*u*(1-u),z0+(z1-z0)*u]);}
         let m=new Qe(Fn(pts,rad,5),M.steelDark);m.castShadow=!1;m.receiveShadow=!1;grp.add(m);return m;
       };
-      let playerStart,extraction,cinematicPath,_d2HideRef=null,_readyPromise=null,_ensureGlb=null,volBox=null,reflPlaneY=null,reflHide=null;
+      let playerStart,extraction,cinematicPath,_d2HideRef=null,_readyPromise=null,volBox=null,reflPlaneY=null,reflHide=null;
       if(lvIdx===1){
         // === 第2关：CS2 炙热沙城 A区（完整优化版 dust2_a.webp.glb + 摩洛哥阳光氛围 + 细节道具与3中继站）===
         let _origStRoot = stRoot;
@@ -11967,18 +11914,8 @@ function _buildCustomMap(lvIdx){
         boxB(-46.0,-44.9,-9.75,-9.6,2.5,5.4,DM.door,"wood",!0,.01);
         boxB(10.4,11.1,9.0,14.0,-0.2,3.4,DM.wall,"concrete",!0,.02);
 
-        // ---- 4. 按需挂载完整优化版 dust2_a.webp.glb + 真实海报与涂鸦贴花（进入第2关时再拉取，不阻塞首屏启动）----
-        let _d2GlbTask = null;
-        _ensureGlb = function () {
-          if (!_d2GlbTask) {
-            _d2GlbTask = _loadDust2Glb(_d2GlbSlot, _d2HideRef, Y0, maxAniso).then(function (res) {
-              if (!res) { _d2GlbTask = null; return null; }
-              if (i.renderer && i.renderer.shadowMap) i.renderer.shadowMap.needsUpdate = true;
-              return res;
-            }).catch(function () { _d2GlbTask = null; return null; });
-          }
-          return _d2GlbTask;
-        };
+        // ---- 4. 挂载完整优化版 dust2_a.webp.glb + 真实海报与涂鸦贴花 ----
+        _readyPromise = _loadDust2Glb(_d2GlbSlot, _d2HideRef, Y0, maxAniso);
 
         // ---- 5. 第1关级电影动态氛围、体积光轴 & 摩洛哥古城精细增补（常驻可见，与 GLB 无缝融合！）----
         // 开启全区实时 3D 光线步进沙漠微尘体积光束（穿过 A大双门、A小拱门与鹅位投下金辉丁达尔光轴！）
@@ -14545,10 +14482,10 @@ function _buildCustomMap(lvIdx){
       }
       root.add(merged,dynRoot);
       root.visible=!1;i.scene.add(root);
-      let data={root,campRoot,boxes,objectives,playerStart,extraction,enemySpawns:spawns,cinematicPath,updaters,interiorBoxes,volBox,reflPlaneY,reflHide,parkourData,readyPromise:_readyPromise,ensureGlb:_ensureGlb};
+      let data={root,campRoot,boxes,objectives,playerStart,extraction,enemySpawns:spawns,cinematicPath,updaters,interiorBoxes,volBox,reflPlaneY,reflHide,parkourData,readyPromise:_readyPromise};
       _customMaps[lvIdx]=data;return data;
     }
-    function _applyLevel(idx, isPreload){
+    function _applyLevel(idx){
       _curLvIdx=Math.max(0,Math.min(LEVELS.length-1,idx|0));
       let lv=LEVELS[_curLvIdx];
       try{
@@ -14581,7 +14518,7 @@ function _buildCustomMap(lvIdx){
           s.parkourData=null;
         }
       }else{
-        let cm=_buildCustomMap(_curLvIdx);cm.root.visible=!0;if(!isPreload&&cm.ensureGlb)cm.ensureGlb();
+        let cm=_buildCustomMap(_curLvIdx);cm.root.visible=!0;
         if(cm.campRoot)cm.campRoot.visible=(_mode==="campaign");
         if(i.physics&&i.physics.boxes){i.physics.boxes.length=0;i.physics.boxes.push(...cm.boxes);}
         let wCfg=_curLvIdx===1?{hasSea:!1,minX:-72,maxX:28,minZ:-24,maxZ:48}
@@ -16106,7 +16043,7 @@ function _buildCustomMap(lvIdx){
             try { await cm.readyPromise; } catch (e) {}
           }
           await step(`正在编译${_lvTag}着色器`, midPcts[idx]);
-          _applyLevel(idx, true);
+          _applyLevel(idx);
           E.t = 1.8; z(0);
           if (i.renderer && i.scene && i.camera) {
             try {

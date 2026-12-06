@@ -359,10 +359,7 @@
     btnAds.style.display = (!cfgData.isMelee && gsFpsMode) ? '' : 'none';
     renderWeaponChips();
     if (cfgData.gz) {
-      Promise.all([
-        api.gunzipJson(cfgData.gz),
-        cfgData.isMelee || !api.ensureAttachmentsGeo ? Promise.resolve() : api.ensureAttachmentsGeo()
-      ]).then(([parsed]) => {
+      api.gunzipJson(cfgData.gz).then(parsed => {
         if (seq !== gsLoadSeq) return;
         mountParsedWeapon(wid, cfgData, parsed);
       }).catch(err => {
