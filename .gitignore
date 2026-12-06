@@ -1,5 +1,6 @@
 *.bak
 *.3mf
 *.glb
+cf-proxy/
 .DS_Store
 Thumbs.db
