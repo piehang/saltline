@@ -23,7 +23,7 @@
   let gsRenderer = null, gsScene = null, gsCam = null, gsPivot = null, gsBenchGroup = null, gsRT = null;
   let gsCurModel = null, gsCurAnim = null, gsCurId = 'tacz_hk416a5', gsTab = 'guns', gsLoadSeq = 0;
   let gsFpsMode = false, gsAdsMode = false, gsAutoRot = true, gsRaf = 0, gsLastT = 0;
-  let gsYaw = -0.58, gsPitch = 0.16, gsDist = 1.95, gsDrag = false, gsPx = 0, gsPy = 0;
+  let gsYaw = -0.58, gsPitch = 0.16, gsDist = 2.25, gsDrag = false, gsPx = 0, gsPy = 0, gsCloseTimer = 0;
   let gsM0 = null, gsInv = null, gsM1 = null, gsInv1 = null, gsCombo = 0;
   let gsP0 = null, gsQ0 = null, gsS0 = null, gsP1 = null, gsQ1 = null, gsS1 = null;
 
@@ -48,6 +48,7 @@
     // 1. 重型战术改枪台桌面
     const top = new T.Mesh(new T.BoxGeometry(3.4, 0.12, 1.75), mSteel);
     top.position.set(0, -0.58, 0);
+    top.receiveShadow = true;
     g.add(top);
 
     // 桌面边缘战术装饰条（前缘琥珀光条 + 左右护边）
@@ -61,6 +62,7 @@
     // 2. 防滑橡胶战术工作垫 + 精密网格线
     const matMesh = new T.Mesh(new T.BoxGeometry(2.55, 0.018, 1.28), mMat);
     matMesh.position.set(0, -0.512, 0.04);
+    matMesh.receiveShadow = true;
     g.add(matMesh);
     const grid = new T.GridHelper(2.4, 16, 0x38bdf8, 0x25384d);
     grid.scale.set(1.02, 1, 0.5);
@@ -95,15 +97,15 @@
       g.add(jawL, jawR);
     });
 
-    // 5. 后置洞洞板工具墙 + 顶部 LED 工作灯架
-    const pegboard = new T.Mesh(new T.BoxGeometry(3.2, 1.28, 0.05), mDarkMetal);
-    pegboard.position.set(0, 0.12, -0.84);
+    // 5. 后置洞洞板工具墙 + 顶部柔和工作灯条（避免亮白横带切过瞄具轮廓）
+    const pegboard = new T.Mesh(new T.BoxGeometry(3.6, 1.48, 0.05), mDarkMetal);
+    pegboard.position.set(0, 0.16, -0.96);
     g.add(pegboard);
-    const pegFrame = new T.Mesh(new T.BoxGeometry(3.24, 0.04, 0.07), mSteel);
-    pegFrame.position.set(0, 0.77, -0.83);
+    const pegFrame = new T.Mesh(new T.BoxGeometry(3.64, 0.04, 0.07), mSteel);
+    pegFrame.position.set(0, 0.91, -0.95);
     g.add(pegFrame);
-    const ledBar = new T.Mesh(new T.BoxGeometry(2.3, 0.035, 0.08), new T.MeshBasicMaterial({ color: 0xe0f2fe }));
-    ledBar.position.set(0, 0.73, -0.68);
+    const ledBar = new T.Mesh(new T.BoxGeometry(2.4, 0.018, 0.04), new T.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.42 }));
+    ledBar.position.set(0, 0.88, -0.92);
     g.add(ledBar);
 
     // 6. 桌面战术道具：军绿弹药箱 + 备用弹匣托盘 + 黄铜弹壳
@@ -138,6 +140,33 @@
     return g;
   }
 
+  function buildStudioEnv(T, renderer) {
+    try {
+      const pmrem = new T.PMREMGenerator(renderer);
+      const envScene = new T.Scene();
+      const dome = new T.Mesh(
+        new T.BoxGeometry(14, 10, 14),
+        new T.MeshBasicMaterial({ color: 0x101722, side: T.BackSide })
+      );
+      envScene.add(dome);
+      const mkBox = (w, h, d, col, pos, rot) => {
+        const m = new T.Mesh(new T.BoxGeometry(w, h, d), new T.MeshBasicMaterial({ color: col }));
+        m.position.set(pos[0], pos[1], pos[2]);
+        if (rot) m.rotation.set(rot[0], rot[1], rot[2]);
+        envScene.add(m);
+      };
+      // 顶部主柔光箱 + 左侧暖琥珀轮廓光 + 右侧冷青补光，赋予高金属度枪械真实高光反射
+      mkBox(6.5, 0.15, 3.2, 0xf8fbff, [0, 4.6, 0.6]);
+      mkBox(0.15, 3.4, 5.2, 0xffe4bc, [6.5, 1.4, 2.2]);
+      mkBox(0.15, 3.6, 5.6, 0x8ecdf8, [-6.5, 1.6, -1.5]);
+      mkBox(4.8, 1.8, 0.15, 0x3b536e, [0, 1.2, 6.6]);
+      const rt = pmrem.fromScene(envScene, 0.04);
+      pmrem.dispose();
+      envScene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+      return rt.texture;
+    } catch { return null; }
+  }
+
   function ensureRenderer() {
     const api = window.__gunsmith;
     if (!api || !api.THREE || typeof api.createBedrockRuntime !== 'function') return false;
@@ -146,15 +175,34 @@
       gsRenderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
       gsRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       if ('outputColorSpace' in gsRenderer && T.SRGBColorSpace) gsRenderer.outputColorSpace = T.SRGBColorSpace;
+      if ('toneMapping' in gsRenderer && T.ACESFilmicToneMapping) {
+        gsRenderer.toneMapping = T.ACESFilmicToneMapping;
+        gsRenderer.toneMappingExposure = 1.28;
+      }
+      if (gsRenderer.shadowMap) {
+        gsRenderer.shadowMap.enabled = true;
+        if (T.PCFSoftShadowMap) gsRenderer.shadowMap.type = T.PCFSoftShadowMap;
+      }
       gsScene = new T.Scene();
+      const envTex = buildStudioEnv(T, gsRenderer);
+      if (envTex) {
+        gsScene.environment = envTex;
+        if ('environmentIntensity' in gsScene) gsScene.environmentIntensity = 0.92;
+      }
       gsCam = new T.PerspectiveCamera(42, 16 / 9, 0.02, 100);
       gsPivot = new T.Group();
       gsScene.add(gsPivot);
       gsBenchGroup = buildGunsmithWorkbench(T); gsScene.add(gsBenchGroup);
-      const hemi = new T.HemisphereLight(0xffffff, 0xcbd5e1, 1.45);
-      const key = new T.DirectionalLight(0xfff9f0, 2.0); key.position.set(2.8, 4.8, 3.8);
-      const rim = new T.DirectionalLight(0xdbeafe, 1.35); rim.position.set(-3.8, 2.6, -2.5);
-      const fill = new T.DirectionalLight(0xf1f5f9, 0.95); fill.position.set(0, -2.2, 2.8);
+      const hemi = new T.HemisphereLight(0xc2dcf5, 0x182230, 0.9);
+      const key = new T.DirectionalLight(0xfff5e6, 2.2); key.position.set(2.6, 4.6, 3.4);
+      key.castShadow = true;
+      key.shadow.mapSize.set(1024, 1024);
+      key.shadow.camera.near = 0.5; key.shadow.camera.far = 14;
+      key.shadow.camera.left = -2.4; key.shadow.camera.right = 2.4;
+      key.shadow.camera.top = 2.0; key.shadow.camera.bottom = -2.0;
+      key.shadow.bias = -0.0004;
+      const rim = new T.DirectionalLight(0x7dd3fc, 1.55); rim.position.set(-3.8, 2.5, -2.6);
+      const fill = new T.DirectionalLight(0xdce8f8, 1.25); fill.position.set(-1.6, 1.4, 3.8);
       gsScene.add(hemi, key, rim, fill);
       gsRT = api.createBedrockRuntime(T);
       gsM0 = new T.Matrix4(); gsInv = new T.Matrix4();
@@ -274,8 +322,14 @@
     }
     if (!clips.includes(target)) target = 'static_idle';
     const loop = (target === 'static_idle');
-    gsCurAnim.play(target, { fullReset: true, loop, speed: 1.0, onFinish: loop ? null : () => gsCurAnim.play('static_idle', { fullReset: true, loop: true }) });
-    document.querySelectorAll('.gs-abtn[data-gsanim]').forEach(b => b.classList.toggle('active', b.dataset.gsanim === kind));
+    gsCurAnim.play(target, {
+      fullReset: true, loop, speed: 1.0,
+      onFinish: loop ? null : () => {
+        gsCurAnim.play('static_idle', { fullReset: true, loop: true });
+        document.querySelectorAll('.gs-abtn[data-gsanim]').forEach(b => b.classList.toggle('active', b.dataset.gsanim === 'static_idle'));
+      }
+    });
+    document.querySelectorAll('.gs-abtn[data-gsanim]').forEach(b => b.classList.toggle('active', b.dataset.gsanim === (loop ? 'static_idle' : kind)));
   }
 
   function fitModelToWorkbench(model) {
@@ -288,20 +342,21 @@
     model.group.scale.set(1, 1, 1);
     gsPivot.updateMatrixWorld(true);
     const box = new T.Box3();
-    model.meshes.forEach(m => {
-      if (m.visible && m.userData.boneName !== 'lefthand_pos' && m.userData.boneName !== 'righthand_pos') {
-        let vis = true, p = m.parent;
-        while (p) { if (!p.visible) { vis = false; break; } p = p.parent; }
-        if (vis) box.expandByObject(m);
-      }
+    model.group.traverse(m => {
+      if (!m.isMesh || !m.visible) return;
+      if (m.userData && (m.userData.isLaserBeam || m.userData.boneName === 'lefthand_pos' || m.userData.boneName === 'righthand_pos')) return;
+      let vis = true, p = m.parent;
+      while (p) { if (!p.visible) { vis = false; break; } p = p.parent; }
+      if (vis) box.expandByObject(m);
     });
     if (!box.isEmpty()) {
       const ctr = box.getCenter(new T.Vector3());
       const sz = box.getSize(new T.Vector3());
       model._baseCenter = ctr.clone();
-      model._scaleG.position.set(-ctr.x, -ctr.y - 0.04, -ctr.z);
-      const radius = Math.max(0.45, sz.length() * 0.5);
-      gsDist = Math.max(1.15, Math.min(3.1, radius * 1.95));
+      model._scaleG.position.set(-ctr.x, -ctr.y + 0.02, -ctr.z);
+      const radius = Math.max(0.55, sz.length() * 0.5);
+      const span = Math.max(sz.x, sz.z, sz.y * 1.4);
+      gsDist = Math.max(1.85, Math.min(4.2, Math.max(radius * 2.95, span * 1.42)));
     }
   }
 
@@ -315,13 +370,17 @@
         if (o.geometry) o.geometry.dispose();
         if (o.material) {
           const ms = Array.isArray(o.material) ? o.material : [o.material];
-          ms.forEach(mm => { if (mm.map) mm.map.dispose(); mm.dispose(); });
+          ms.forEach(mm => {
+            if (mm.map && !(mm.map.userData && mm.map.userData.shared)) mm.map.dispose();
+            mm.dispose();
+          });
         }
       });
     }
     const tex = new T.TextureLoader().load(cfgData.tex || parsed.tex);
     tex.flipY = true;
-    const model = gsRT.createModel(parsed.geo, { texture: tex, roughness: cfgData.isMelee ? 0.42 : 0.48, metalness: cfgData.isMelee ? 0.55 : 0.42 });
+    const model = gsRT.createModel(parsed.geo, { texture: tex, roughness: cfgData.isMelee ? 0.36 : 0.42, metalness: cfgData.isMelee ? 0.62 : 0.50 });
+    model.group.traverse(o => { if (o.isMesh) o.castShadow = true; });
     if (cfgData.hideBones && cfgData.hideBones.length) {
       cfgData.hideBones.forEach(hb => { if (model.bones[hb]) model.bones[hb].group.visible = false; });
     }
@@ -405,20 +464,19 @@
         g.updateMatrixWorld(true);
       }
       gsPivot.rotation.set(0, 0, 0);
-      gsCam.fov = (!gsCurModel._isMelee && gsAdsMode) ? 32 : 52;
-      gsCam.updateProjectionMatrix();
+      const wantFov = (!gsCurModel._isMelee && gsAdsMode) ? 32 : 52;
+      if (Math.abs(gsCam.fov - wantFov) > 0.001) { gsCam.fov = wantFov; gsCam.updateProjectionMatrix(); }
       gsCam.position.set(0, 0, 0.01);
       gsCam.lookAt(0, 0, -1);
     } else {
       g.position.set(0, 0, 0); g.quaternion.identity(); g.scale.set(1, 1, 1);
       if (gsCurModel._baseCenter) {
         const c = gsCurModel._baseCenter;
-        gsCurModel._scaleG.position.set(-c.x, -c.y - 0.04, -c.z);
+        gsCurModel._scaleG.position.set(-c.x, -c.y + 0.02, -c.z);
       }
-      gsCam.fov = 42;
-      gsCam.updateProjectionMatrix();
+      if (Math.abs(gsCam.fov - 42) > 0.001) { gsCam.fov = 42; gsCam.updateProjectionMatrix(); }
       gsCam.position.set(0, 0.22, gsDist);
-      gsCam.lookAt(0, -0.06, 0);
+      gsCam.lookAt(0, -0.02, 0);
       gsPivot.rotation.set(gsPitch, gsYaw, 0, 'YXZ');
     }
   }
@@ -435,6 +493,8 @@
   }
 
   function openGunsmith() {
+    if (gsCloseTimer) { clearTimeout(gsCloseTimer); gsCloseTimer = 0; }
+    modal.classList.remove('is-closing');
     modal.hidden = false;
     if (!ensureRenderer()) {
       showToast('渲染器正在初始化，请稍后再点一次');
@@ -449,8 +509,10 @@
   function closeGunsmith() {
     if (modal.hidden) return;
     if (gsRaf) { cancelAnimationFrame(gsRaf); gsRaf = 0; }
+    if (gsCloseTimer) { clearTimeout(gsCloseTimer); gsCloseTimer = 0; }
     modal.classList.add('is-closing');
-    setTimeout(() => {
+    gsCloseTimer = setTimeout(() => {
+      gsCloseTimer = 0;
       modal.classList.remove('is-closing');
       modal.hidden = true;
       window.dispatchEvent(new CustomEvent('saltline:gunsmith-updated'));
@@ -465,7 +527,11 @@
   document.querySelectorAll('.gs-tab[data-gstab]').forEach(btn => {
     btn.addEventListener('click', () => {
       gsTab = btn.dataset.gstab;
-      document.querySelectorAll('.gs-tab[data-gstab]').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.gs-tab[data-gstab]').forEach(b => {
+        const on = (b === btn);
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
       const list = getWeaponList(gsTab);
       if (list.length) loadWeapon(list[0].id); else renderWeaponChips();
     });
@@ -542,8 +608,10 @@
     const w = api.getAllWeapons().find(x => x.id === gsCurId);
     if (!w) return;
     if (w.kind === 'melee') {
-      api.refreshInGame(gsCurId);
-      showToast('已默认装备「' + w.short + '」');
+      if (typeof api.equipMelee === 'function') api.equipMelee(gsCurId);
+      else api.refreshInGame(gsCurId);
+      window.dispatchEvent(new CustomEvent('saltline:gunsmith-updated'));
+      showToast('已装备近战「' + w.short + '」');
       return;
     }
     const pairs = (w.cat === 'pistol' ? ['sl-gun3', 'ld-pistol'] : (w.cat === 'sniper' ? ['sl-gun2', 'ld-sniper'] : ['sl-gun1', 'ld-rifle']));
@@ -566,6 +634,8 @@
     gsPx = e.clientX; gsPy = e.clientY;
   });
   canvas.addEventListener('pointerup', () => { gsDrag = false; });
+  canvas.addEventListener('pointercancel', () => { gsDrag = false; });
+  canvas.addEventListener('lostpointercapture', () => { gsDrag = false; });
   canvas.addEventListener('wheel', e => {
     if (gsFpsMode) return;
     e.preventDefault();
